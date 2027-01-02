@@ -5,57 +5,57 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Weber County Hive — Investigations</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Source+Sans+3:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
 <style>
   :root{
-    --ink:#1c1815; --paper:#eee9e0; --paper-2:#e4ddd0;
-    --maroon:#7a1f35; --maroon-deep:#571526; --brass:#9c7c33;
-    --line:#c9c0ac;
+    --ink:#14213D; --paper:#F2F5FA; --paper-2:#D5DCE8;
+    --maroon:#1D4ED8; --maroon-deep:#14213D; --brass:#8a6a1f;
+    --line:#D5DCE8;
   }
   *{box-sizing:border-box; margin:0; padding:0;}
-  body{ background:var(--paper); color:var(--ink); font-family:'Source Sans 3', sans-serif; font-size:17px; line-height:1.6; -webkit-font-smoothing:antialiased; }
+  body{ background:var(--paper); color:var(--ink); font-family:'Source Sans 3',Arial,sans-serif; font-size:19px; line-height:1.6; -webkit-font-smoothing:antialiased; }
   ::selection{ background:var(--maroon); color:var(--paper); }
   .wrap{ max-width:760px; margin:0 auto; padding:0 28px; }
 
   .topbar{ background:var(--ink); }
   .topbar .wrap{ display:flex; gap:20px; padding:10px 28px; flex-wrap:wrap; justify-content:space-between; align-items:center; }
   .topbar .left{ display:flex; gap:20px; flex-wrap:wrap; }
-  .topbar a{ font-family:'IBM Plex Mono', monospace; font-size:11.5px; letter-spacing:.04em; color:#c9bfae; text-decoration:none; border-bottom:1px dotted #6a6055; }
-  .topbar a.substack{ color:#d9a768; border-bottom-color:#d9a768; }
+  .topbar a{ font-family:'Source Sans 3',Arial,sans-serif; font-size:16px; letter-spacing:.04em; color:#D5DCE8; text-decoration:none; border-bottom:1px dotted #3E4C66; }
+  .topbar a.substack{ color:#A9822F; border-bottom-color:#A9822F; }
 
   .card-meta{ display:flex; gap:14px; flex-wrap:wrap; align-items:center; margin-top:14px; }
-  .tag{ font-family:'IBM Plex Mono', monospace; font-size:10px; letter-spacing:.05em; text-transform:uppercase; padding:3px 9px; border:1px solid var(--line); color:#4a443d; }
-  .card-date{ font-family:'IBM Plex Mono', monospace; font-size:11px; color:#8a8272; }
+  .tag{ font-family:'Source Sans 3',Arial,sans-serif; font-size:16px; letter-spacing:.02em; text-transform:uppercase; padding:3px 9px; border:1px solid var(--line); color:#3E4C66; }
+  .card-date{ font-family:'Source Sans 3',Arial,sans-serif; font-size:16px; color:#3E4C66; }
 
   .footer-hive{ width:30px; height:30px; margin:0 auto 14px; opacity:.5; display:block; }
-  .footer-sub{ margin-top:6px; font-size:.78rem; text-align:center; }
+  .footer-sub{ margin-top:6px; font-size:16px; text-align:center; }
 
   header.masthead{ padding:88px 0 64px; border-bottom:1px solid var(--line); }
-  .eyebrow{ font-family:'IBM Plex Mono', monospace; font-size:12.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--maroon); display:flex; align-items:center; gap:10px; margin-bottom:22px; }
+  .eyebrow{ font-family:'Source Sans 3',Arial,sans-serif; font-size:16px; letter-spacing:.02em; text-transform:uppercase; color:var(--maroon); display:flex; align-items:center; gap:10px; margin-bottom:22px; }
   .eyebrow::before{ content:""; width:26px; height:1px; background:var(--maroon); display:inline-block; }
-  h1.title{ font-family:'Fraunces', serif; font-weight:600; font-size:clamp(38px, 6.2vw, 58px); line-height:1.06; letter-spacing:-0.01em; }
+  h1.title{ font-family:'Playfair Display',Georgia,serif; font-weight:600; font-size:clamp(38px, 6.2vw, 58px); line-height:1.06; letter-spacing:-0.01em; }
   h1.title em{ font-style:italic; font-weight:500; color:var(--maroon); }
-  .dek{ font-size:19px; color:#4a443d; max-width:56ch; margin-top:22px; }
+  .dek{ font-size:19px; color:#3E4C66; max-width:56ch; margin-top:22px; }
 
   main{ padding:56px 0 100px; }
   .article-list{ display:flex; flex-direction:column; gap:1px; background:var(--line); border:1px solid var(--line); }
   .article-card{
     display:block; text-decoration:none; color:inherit;
-    background:#fbf8f2; padding:34px 30px;
+    background:#fff; padding:34px 30px;
     transition:background .15s ease;
   }
   .article-card:hover{ background:var(--paper-2); }
-  .article-kicker{ font-family:'IBM Plex Mono', monospace; font-size:11.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--brass); margin-bottom:12px; }
-  .article-card h2{ font-family:'Fraunces', serif; font-weight:600; font-size:26px; line-height:1.2; color:var(--ink); margin-bottom:12px; }
-  .article-card p{ font-size:15.5px; color:#4a443d; max-width:60ch; margin-bottom:0; }
-  .article-arrow{ font-family:'Fraunces', serif; font-size:20px; color:var(--maroon); margin-top:16px; display:inline-block; }
+  .article-kicker{ font-family:'Source Sans 3',Arial,sans-serif; font-size:16px; letter-spacing:.02em; text-transform:uppercase; color:var(--brass); margin-bottom:12px; }
+  .article-card h2{ font-family:'Playfair Display',Georgia,serif; font-weight:600; font-size:26px; line-height:1.2; color:var(--ink); margin-bottom:12px; }
+  .article-card p{ font-size:17px; color:#3E4C66; max-width:60ch; margin-bottom:0; }
+  .article-arrow{ font-family:'Playfair Display',Georgia,serif; font-size:20px; color:var(--maroon); margin-top:16px; display:inline-block; }
 
   .article-card.pinned{ background:var(--paper-2); border-left:4px solid var(--maroon); }
-  .article-card.pinned:hover{ background:#ddd4c1; }
+  .article-card.pinned:hover{ background:#D5DCE8; }
   .article-kicker.pinned-kicker{ color:var(--maroon); font-weight:600; }
 
   footer{ padding:40px 0 80px; border-top:1px solid var(--line); }
-  .colophon{ font-family:'IBM Plex Mono', monospace; font-size:11px; color:#8a8272; line-height:1.8; }
+  .colophon{ font-family:'Source Sans 3',Arial,sans-serif; font-size:16px; color:#3E4C66; line-height:1.8; }
 .hbx-top{margin:0}
 .hb-bar{background:#0d0b0a;border-bottom:1px solid #3a2f1c;padding:10px 20px}
 .hb-bar a{display:flex;align-items:center;gap:12px;max-width:1100px;margin:0 auto;text-decoration:none}
@@ -101,8 +101,30 @@ footer+.hbx-shelfwrap,footer+.hb-foot{margin-top:0}
 .hbx-shelfwrap+.hb-foot{margin-top:0}
 .hb-follow{color:#e8d9b5;font-size:15.5px;line-height:1.9;margin:14px auto 0}.hb-follow a{color:#F3E3B3;text-decoration:underline}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style id="look2027">
+:root{--paper:#fff;--page:#fff}
+body{background:#fff;color:#14213D;font-family:'Source Sans 3',Arial,sans-serif;font-size:19px}
+h1,h2,h3,h1.title,.case-title,h2.section-head{font-family:'Playfair Display',Georgia,serif}
+header.masthead,header.case-header{background:#14213D!important;color:#fff!important;border-bottom:4px solid #A9822F!important;padding-top:40px!important;padding-bottom:36px!important}
+header.masthead h1,header.masthead h1.title,.case-title{color:#fff!important;font-weight:700!important;font-size:clamp(30px,5vw,46px)!important;line-height:1.15!important}
+header.masthead h1 em,.case-title em{color:#F0CF7A!important}
+header.masthead .eyebrow,header.masthead .kicker,.case-eyebrow,.pub-date{color:#F0CF7A!important}
+header.masthead .eyebrow::before{background:#F0CF7A!important}
+header.masthead p,header.masthead .dek,.case-sub{color:#E6ECF7!important;font-style:normal!important}
+header.masthead .tag,header.masthead .date-line,header.masthead .byline,header.masthead .byline *{color:#CBD5E8!important;border-color:#5b6f96!important}
+header.masthead a{color:#F0CF7A!important}
+section.void,section.void p{color:#E6ECF7}
+section.void h2,.zero-figure,.big-number,.day-count{color:#fff!important}
+section.void .kicker,.void-cite,.zero-cap,.num-cap,.day-cap{color:#F0CF7A!important}
+.void-rule{background:#F0CF7A!important}.void-note{border-top-color:#5b6f96!important}
+header.case-header::after{display:none!important}
+.hbx-dates{font-family:'Source Sans 3',Arial,sans-serif!important;font-size:16px!important}
+h1,h2,h3,.num,.fact .num{font-variant-numeric:lining-nums}
+@media(max-width:600px){header.masthead h1,header.masthead h1.title,.case-title{font-size:30px!important}}
+</style>
 </head>
-<body><aside aria-label="Cross-linked data center permits" style="background:#14213d;color:#ede7d8;padding:14px 24px;border-bottom:3px solid #a9822f;font:15px/1.5 Georgia,serif"><b>Related public-record tracking:</b> <a style="color:#e2c477" href="https://webercountyhive-coder.github.io/Utah-Data-Center-Watch/beaver-permits.html">Beaver County / Mineral Mountains data and energy permits ↗</a> · <a style="color:#e2c477" href="https://webercountyhive-coder.github.io/Utah-Data-Center-Watch/high-desert-permits.html">Carbon County High Desert permit watch ↗</a> · <a href="iron-springs-juniper-conditions.html" style="color:#e2c477">Iron Springs / Project Juniper conditions ↗</a></aside>
+<body><aside aria-label="Cross-linked data center permits" style="background:#14213d;color:#F2F5FA;padding:14px 24px;border-bottom:3px solid #A9822F;font:15px/1.5 Georgia,serif"><b>Related public-record tracking:</b> <a style="color:#A9822F" href="https://webercountyhive-coder.github.io/Utah-Data-Center-Watch/beaver-permits.html">Beaver County / Mineral Mountains data and energy permits ↗</a> · <a style="color:#A9822F" href="https://webercountyhive-coder.github.io/Utah-Data-Center-Watch/high-desert-permits.html">Carbon County High Desert permit watch ↗</a> · <a href="iron-springs-juniper-conditions.html" style="color:#A9822F">Iron Springs / Project Juniper conditions ↗</a></aside>
 
 <div class="hbx-top"><div class="hb-bar"><a href="https://webercountyhive.substack.com/" target="_blank" rel="noopener"><img src="hive-bee-mark.png" alt="Weber County Hive bee mark"><span><span class="hb-name">Weber County Hive</span><span class="hb-sub">Utah Hive Politics</span><span class="hb-line-top">The people's publication. We investigate what's best for the public as a whole, not any party or special interest.</span></span></a></div>
 <div class="hbx-slim"><span>UIPA · UI 000.01</span><span><a href="https://weber-county-hive.github.io/-weber-county-hive-index/">← Hive library (every repo)</a></span></div></div>
